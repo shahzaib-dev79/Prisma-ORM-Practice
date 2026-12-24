@@ -1,4 +1,4 @@
-import { prisma } from "../db";
+import { prisma } from "./db";
 async function main() {
   const Users = await prisma.user.findMany();
   const User = await prisma.user.findUnique({

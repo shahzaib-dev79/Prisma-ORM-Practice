@@ -1,4 +1,4 @@
-import { prisma } from "../db";
+import { prisma } from "./db";
 
 const main = async () => {
   const user = await prisma.user.delete({
@@ -9,4 +9,4 @@ const main = async () => {
 main()
   .then(() => console.log("user deleted successfully"))
   .catch(console.error)
-  .finally(prisma.$disconnect);
+  .finally(() => prisma.$disconnect);
