@@ -5,7 +5,7 @@ async function main() {
   const User = await prisma.user.findUnique({
     where: { email: "shahzaib123@gmail.com" },
   });
-  console.log(User);
+  console.log(User ?? "User not found");
   console.log(Users);
 }
 
