@@ -9,4 +9,4 @@ const main = async () => {
 main()
   .then(() => console.log("user deleted successfully"))
   .catch(console.error)
-  .finally(() => prisma.$disconnect);
+  .finally(() => prisma.$disconnect());
