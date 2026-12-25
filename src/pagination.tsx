@@ -4,7 +4,7 @@ const getPage = async (page: number) => {
   return await prisma.user.findMany({
     skip: (page - 1) * pageSize,
     take: pageSize,
-    orderBy: { createAt: "desc" },
+    orderBy: { id: "desc" },
   });
 };
 
@@ -17,3 +17,6 @@ const main = async () => {
     console.log(await getPage(i));
   }
 };
+main()
+  .catch(console.error)
+  .finally(() => prisma.$disconnect());
